@@ -122,4 +122,34 @@ $('cloudDisconnect').onclick=()=>action(async()=>{if(auth)await auth.logoutPopup
 status('尚未連線。這是手動同步測試版，預設不會上傳、下載或改動現有收藏。');
 })();
 
+</script><script>
+/* Mobile-only filter collapse. No data or filter logic is modified. */
+(() => {
+  'use strict';
+  const filters = document.getElementById('collectionSearchFilters');
+  if (!filters || document.getElementById('mobileFilterToggle')) return;
+  const style = document.createElement('style');
+  style.textContent = `
+    #mobileFilterToggle { display:none; }
+    @media (max-width:700px) {
+      #mobileFilterToggle { display:block; width:100%; min-height:46px; margin:10px 0; text-align:left; font-size:16px; }
+      #collectionSearchFilters:not(.mobile-filters-open) > label:not(:first-child) { display:none !important; }
+      #collectionSearchFilters.mobile-filters-open > label { display:block; }
+    }
+  `;
+  document.head.appendChild(style);
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.id = 'mobileFilterToggle';
+  button.textContent = '進階篩選 ▼';
+  button.setAttribute('aria-controls', 'collectionSearchFilters');
+  button.setAttribute('aria-expanded', 'false');
+  filters.before(button);
+  button.addEventListener('click', () => {
+    const opened = filters.classList.toggle('mobile-filters-open');
+    button.textContent = opened ? '收合進階篩選 ▲' : '進階篩選 ▼';
+    button.setAttribute('aria-expanded', String(opened));
+  });
+})();
+
 </script></body>
